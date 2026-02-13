@@ -1,0 +1,49 @@
+﻿http:
+  routers:
+    route-clientes:
+      entryPoints:
+        - http
+      rule: PathPrefix(`/clientes`)
+      service: service-clientes
+      middlewares:
+        - clientes-stripprefix
+    route-prestamos:
+      entryPoints:
+        - http
+      rule: PathPrefix(`/prestamos`)
+      service: service-prestamos
+      middlewares:
+        - prestamos-stripprefix
+    route-pagos:
+      entryPoints:
+        - http
+      rule: PathPrefix(`/pagos`)
+      service: service-pagos
+      middlewares:
+        - pagos-stripprefix
+  services:
+    service-clientes:
+      loadBalancer:
+        servers:
+          - url: "http://localhost:8010"
+    service-prestamos:
+      loadBalancer:
+        servers:
+          - url: "http://localhost:8020"
+    service-pagos:
+      loadBalancer:
+        servers:
+          - url: "http://localhost:8030"
+  middlewares:
+    clientes-stripprefix:
+      stripPrefix:
+        prefixes:
+          - /clientes
+    prestamos-stripprefix:
+      stripPrefix:
+        prefixes:
+          - /prestamos
+    pagos-stripprefix:
+      stripPrefix:
+        prefixes:
+          - /pagos

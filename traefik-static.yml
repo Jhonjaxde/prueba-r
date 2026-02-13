@@ -1,0 +1,21 @@
+global:
+  checkNewVersion: true
+  sendAnonymousUsage: false
+
+api:
+  insecure: true
+  dashboard: true
+  address: ":8080"
+
+entryPoints:
+  http:
+    address: ":80"
+
+providers:
+  file:
+    filename: traefik.yml
+    watch: true
+
+log:
+  level: INFO
+  format: common

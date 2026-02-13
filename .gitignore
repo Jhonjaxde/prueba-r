@@ -1,0 +1,71 @@
+# Build directories
+.gradle/
+build/
+target/
+out/
+dist/
+
+# Gradle wrapper
+.gradletasknamecache
+
+# Eclipse
+.project
+.classpath
+.settings/
+bin/
+
+# IntelliJ
+.idea
+*.ipr
+*.iml
+*.iws
+
+# NetBeans
+nb-configuration.xml
+
+# Visual Studio Code
+.vscode
+.factorypath
+
+# OSX
+.DS_Store
+
+# Vim
+*.swp
+*.swo
+
+# patch
+*.orig
+*.rej
+
+# Local environment
+.env
+.env.local
+
+# Plugin directory
+/.quarkus/cli/plugins/
+
+# TLS Certificates
+.certs/
+
+# Logs
+*.log
+logs/
+
+# Node/npm (if used)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# OS files
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+.DS_Store
+
+# Executable files
+*.exe
+*.dll
+*.so
